@@ -43,6 +43,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html bank-alt.html prices.json _site/
+          cp -R assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

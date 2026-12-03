@@ -152,3 +152,29 @@ unearned challenges. Study requires two primary and all three secondary at 300 o
 that same alt for the tooltip's essence mode. Normal ranks and Fishing's book /
 Nat Pagle unlock at 225 and level 35 remain necessary. No client validation,
 passive cap bypass or essence-income guarantee is asserted.
+
+## Remaining plan from current skill
+
+Each profession has its own persisted integer current skill (1–300, default 1).
+Invalid input is marked and temporarily calculated as 1. The selected source route
+is also the inventory assumption: earlier guide steps were followed, and KEEP
+outputs/tools were retained. Skill alone does not establish actual inventory.
+There is no general inventory credit or assumption of freely acquired intermediates.
+
+For a partially completed step, remaining crafts are
+`ceil(source count × remaining skill span / original skill span)`. Completed
+crafts are the source count minus that remainder. Simulate all completed crafts
+in route order, consuming existing stock and recording outputs, without charging
+historical purchases. Then simulate remaining crafts against the carried stock,
+charging only shortages and applying the optional purchase reserve afterward.
+At current skill 1, all original source counts and net materials are unchanged.
+Proportional yellow/green estimates do not guarantee skill gains.
+
+LW150 carries 25 Cured Heavy Hides and 8 Heavy Leather. Alchemy150 carries 40
+Fire Oil. The oil route carries 94 Stonescale Oil at 260 and 84 at 270 (10 oil
+consumed by the completed five Defense crafts). Crossing the oil-making step
+splits both its material cost and its output between historical and future crafts.
+At Alchemy225 the separate Stone craft is still included; above 225 it is assumed
+completed and kept. At or above the chosen target there are no remaining crafts
+or purchases, including no extra Stone. The route comparison remains explicitly
+a comparison of full source blocks, rather than a remaining-cost quote.
