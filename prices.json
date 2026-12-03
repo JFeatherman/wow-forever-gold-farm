@@ -73,428 +73,428 @@
     273103,
     279985
   ],
-  "sourceLastModified": "Tue, 01 Dec 2026 00:37:44 GMT",
-  "fetchedAt": "2026-12-01T21:05:08.872326Z",
+  "sourceLastModified": "Thu, 03 Dec 2026 00:37:50 GMT",
+  "fetchedAt": "2026-12-03T02:17:05.435087Z",
   "items": [
     {
       "itemId": 12360,
       "name": "Arcanite Bar",
-      "marketValue": 394039.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 362774.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 15409,
       "name": "Refined Deeprock Salt",
-      "marketValue": 393754.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 371583.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 12359,
       "name": "Thorium Bar",
-      "marketValue": 2413.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 2228.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 12363,
       "name": "Arcane Crystal",
-      "marketValue": 137168.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 139278.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 8150,
       "name": "Deeprock Salt",
-      "marketValue": 447.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 436.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 14342,
       "name": "Mooncloth",
-      "marketValue": 499542.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 541863.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 14256,
       "name": "Felcloth",
-      "marketValue": 6445.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 6501.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2934,
       "name": "Ruined Leather Scraps",
       "marketValue": 19.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2318,
       "name": "Light Leather",
-      "marketValue": 51.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 54.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 783,
       "name": "Light Hide",
-      "marketValue": 120.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 124.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2319,
       "name": "Medium Leather",
-      "marketValue": 122.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 124.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4232,
       "name": "Medium Hide",
-      "marketValue": 361.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 369.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4235,
       "name": "Heavy Hide",
-      "marketValue": 1470.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1432.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4289,
       "name": "Salt",
-      "marketValue": 68.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 65.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2320,
       "name": "Coarse Thread",
-      "marketValue": 24.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 25.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2321,
       "name": "Fine Thread",
-      "marketValue": 127.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 121.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4340,
       "name": "Gray Dye",
-      "marketValue": 397.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 369.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4234,
       "name": "Heavy Leather",
-      "marketValue": 291.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 298.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 7071,
       "name": "Iron Buckle",
-      "marketValue": 195.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 218.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4304,
       "name": "Thick Leather",
-      "marketValue": 738.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 727.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4291,
       "name": "Silken Thread",
-      "marketValue": 497.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 530.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 8170,
       "name": "Rugged Leather",
-      "marketValue": 1978.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1975.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2325,
       "name": "Black Dye",
-      "marketValue": 1024.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 973.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 14341,
       "name": "Rune Thread",
-      "marketValue": 5434.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 5438.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 14047,
       "name": "Runecloth",
-      "marketValue": 540.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 538.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 765,
       "name": "Silverleaf",
-      "marketValue": 26.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 28.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2447,
       "name": "Peacebloom",
-      "marketValue": 92.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 97.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3371,
       "name": "Empty Vial",
-      "marketValue": 11.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 12.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 785,
       "name": "Mageroyal",
-      "marketValue": 102.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 110.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2449,
       "name": "Earthroot",
-      "marketValue": 128.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 144.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 2450,
       "name": "Briarthorn",
-      "marketValue": 178.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 200.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3820,
       "name": "Stranglekelp",
-      "marketValue": 275.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 276.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 6359,
       "name": "Firefin Snapper",
-      "marketValue": 34.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 40.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3356,
       "name": "Kingsblood",
-      "marketValue": 125.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 155.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3372,
       "name": "Leaded Vial",
-      "marketValue": 62.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 77.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3357,
       "name": "Liferoot",
-      "marketValue": 297.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 333.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 8839,
       "name": "Blindweed",
-      "marketValue": 1623.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1797.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3358,
       "name": "Khadgar's Whisker",
-      "marketValue": 497.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 542.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 8925,
       "name": "Crystal Vial",
-      "marketValue": 587.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 583.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 13422,
       "name": "Stonescale Eel",
-      "marketValue": 184.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 209.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 8838,
       "name": "Sungrass",
-      "marketValue": 1536.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1620.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 3575,
       "name": "Iron Bar",
-      "marketValue": 340.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 358.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 9262,
       "name": "Black Vitriol",
-      "marketValue": 1223.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1283.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 8831,
       "name": "Purple Lotus",
-      "marketValue": 749.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 843.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 4625,
       "name": "Firebloom",
-      "marketValue": 1394.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1527.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11083,
       "name": "Soul Dust",
-      "marketValue": 482.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 463.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11137,
       "name": "Vision Dust",
-      "marketValue": 911.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 892.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11176,
       "name": "Dream Dust",
-      "marketValue": 2233.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 2100.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 16204,
       "name": "Illusion Dust",
-      "marketValue": 3092.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 2317.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11082,
       "name": "Greater Astral Essence",
-      "marketValue": 1819.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1832.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11135,
       "name": "Greater Mystic Essence",
-      "marketValue": 2563.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 2515.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11175,
       "name": "Greater Nether Essence",
-      "marketValue": 13220.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 14103.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 16203,
       "name": "Greater Eternal Essence",
-      "marketValue": 32614.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 36472.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11084,
       "name": "Large Glimmering Shard",
-      "marketValue": 5235.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 5731.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11138,
       "name": "Small Glowing Shard",
-      "marketValue": 1154.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 1063.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11139,
       "name": "Large Glowing Shard",
-      "marketValue": 3408.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 3303.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11177,
       "name": "Small Radiant Shard",
-      "marketValue": 10301.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 10291.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11178,
       "name": "Large Radiant Shard",
-      "marketValue": 23515.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 22829.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 14343,
       "name": "Small Brilliant Shard",
-      "marketValue": 7483.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 7561.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 14344,
       "name": "Large Brilliant Shard",
-      "marketValue": 30446.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 31591.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 10940,
       "name": "Strange Dust",
-      "marketValue": 120.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 124.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 10938,
       "name": "Lesser Magic Essence",
-      "marketValue": 189.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 184.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 10939,
       "name": "Greater Magic Essence",
-      "marketValue": 451.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 466.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 247786,
       "name": "Mote of Magic",
-      "marketValue": 11.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 19.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 6217,
       "name": "Copper Rod",
-      "marketValue": 67.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 79.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 6338,
       "name": "Silver Rod",
-      "marketValue": 758.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 765.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 1210,
       "name": "Shadowgem",
-      "marketValue": 313.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 341.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 279985,
       "name": "Salvager",
-      "marketValue": 8818.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 8453.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 11174,
       "name": "Lesser Nether Essence",
-      "marketValue": 4268.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 4611.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     },
     {
       "itemId": 273103,
       "name": "Salvager blueprint",
-      "marketValue": 70769.0,
-      "updatedAt": "2026-11-30T01:09:05Z"
+      "marketValue": 79574.0,
+      "updatedAt": "2026-12-02T00:50:11Z"
     }
   ]
 }
