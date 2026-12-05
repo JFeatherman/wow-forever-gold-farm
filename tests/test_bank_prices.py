@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.update_prices import (BANK_ITEMS, ITEMS, PREPARATION_ITEMS, PUBLISHED_ITEMS,
+from scripts.update_prices import (BANK_ITEMS, BLACKSMITHING_ITEMS, ITEMS, PREPARATION_ITEMS, PUBLISHED_ITEMS,
                                   SUBSET_VERSION, parse_csv, reusable_snapshot, update)
 from test_preparation_prices import fixture, row, Response, MODIFIED
 
@@ -13,7 +13,7 @@ class BankPricesTest(unittest.TestCase):
     def test_bank_union_and_optional_valid_missing_zero_invalid_duplicate(self):
         self.assertEqual(len(ITEMS), 7)
         self.assertEqual(len(BANK_ITEMS), 25)
-        self.assertEqual(set(PUBLISHED_ITEMS), set(ITEMS) | set(PREPARATION_ITEMS) | set(BANK_ITEMS))
+        self.assertEqual(set(PUBLISHED_ITEMS), set(ITEMS) | set(PREPARATION_ITEMS) | set(BANK_ITEMS) | set(BLACKSMITHING_ITEMS))
         self.assertGreaterEqual(SUBSET_VERSION, 3)
         self.assertEqual({i['itemId'] for i in parse_csv(fixture())}, set(ITEMS))
         for key in BANK_ITEMS:

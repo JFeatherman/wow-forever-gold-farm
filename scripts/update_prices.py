@@ -44,8 +44,24 @@ BANK_ITEMS = {
     6217: 'Copper Rod', 6338: 'Silver Rod', 1210: 'Shadowgem',
     279985: 'Salvager', 11174: 'Lesser Nether Essence', 273103: 'Salvager blueprint'
 }
-PUBLISHED_ITEMS = {**ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS}
-SUBSET_VERSION = 3
+# Blacksmithing uses the same bounded daily snapshot; missing optional prices stay unknown.
+BLACKSMITHING_ITEMS = {
+    3466: 'Strong Flux', 12683: 'Plans: Thorium Belt', 12684: 'Plans: Thorium Bracers',
+    2835: 'Rough Stone', 2836: 'Coarse Stone', 12693: 'Plans: Thorium Boots',
+    12694: 'Plans: Thorium Helm', 3478: 'Coarse Grinding Stone', 2838: 'Heavy Stone',
+    12697: 'Plans: Radiant Boots', 2842: 'Silver Bar', 2841: 'Bronze Bar',
+    3486: 'Heavy Grinding Stone', 12704: 'Plans: Thorium Leggings', 7966: 'Solid Grinding Stone',
+    7971: 'Black Pearl', 7075: 'Core of Earth', 7077: 'Heart of Fire',
+    12713: 'Plans: Radiant Leggings', 1705: 'Lesser Moonstone', 2605: 'Green Dye',
+    11184: 'Blue Power Crystal', 11186: 'Red Power Crystal', 11185: 'Green Power Crystal',
+    7989: 'Plans: Mithril Spurs', 1206: 'Moss Agate', 11188: 'Yellow Power Crystal',
+    7993: 'Plans: Dazzling Mithril Rapier', 1529: 'Jade', 12365: 'Dense Stone',
+    3859: 'Steel Bar', 8028: 'Plans: Runed Mithril Hammer', 3860: 'Mithril Bar',
+    7909: 'Aquamarine', 7910: 'Star Ruby', 7912: 'Solid Stone', 3864: 'Citrine',
+    4338: 'Mageweave Cloth'
+}
+PUBLISHED_ITEMS = {**ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS}
+SUBSET_VERSION = 4
 
 HEADERS = ['itemId', 'name', 'marketValue', 'historical', 'avgSalePrice', 'saleRate', 'soldPerDay', 'updatedAt']
 

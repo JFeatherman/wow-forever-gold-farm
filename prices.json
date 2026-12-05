@@ -1,11 +1,14 @@
 {
   "source": "https://public-data.tradeskillmaster.com/forever/eu/region/items.csv",
-  "subsetVersion": 3,
+  "subsetVersion": 4,
   "requestedItemIds": [
     765,
     783,
     785,
+    1206,
     1210,
+    1529,
+    1705,
     2318,
     2319,
     2320,
@@ -14,26 +17,49 @@
     2447,
     2449,
     2450,
+    2605,
+    2835,
+    2836,
+    2838,
+    2841,
+    2842,
     2934,
     3356,
     3357,
     3358,
     3371,
     3372,
+    3466,
+    3478,
+    3486,
     3575,
     3820,
+    3859,
+    3860,
+    3864,
     4232,
     4234,
     4235,
     4289,
     4291,
     4304,
+    4338,
     4340,
     4625,
     6217,
     6338,
     6359,
     7071,
+    7075,
+    7077,
+    7909,
+    7910,
+    7912,
+    7966,
+    7971,
+    7989,
+    7993,
+    8028,
     8150,
     8170,
     8831,
@@ -56,9 +82,21 @@
     11176,
     11177,
     11178,
+    11184,
+    11185,
+    11186,
+    11188,
     12359,
     12360,
     12363,
+    12365,
+    12683,
+    12684,
+    12693,
+    12694,
+    12697,
+    12704,
+    12713,
     13422,
     14047,
     14256,
@@ -74,7 +112,7 @@
     279985
   ],
   "sourceLastModified": "Sat, 05 Dec 2026 00:37:53 GMT",
-  "fetchedAt": "2026-12-05T11:57:38.680605Z",
+  "fetchedAt": "2026-12-05T23:18:16.538150Z",
   "items": [
     {
       "itemId": 12360,
@@ -494,6 +532,234 @@
       "itemId": 273103,
       "name": "Salvager blueprint",
       "marketValue": 82040.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 3466,
+      "name": "Strong Flux",
+      "marketValue": 2098.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12683,
+      "name": "Plans: Thorium Belt",
+      "marketValue": 20988.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12684,
+      "name": "Plans: Thorium Bracers",
+      "marketValue": 34432.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 2835,
+      "name": "Rough Stone",
+      "marketValue": 10.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 2836,
+      "name": "Coarse Stone",
+      "marketValue": 97.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12693,
+      "name": "Plans: Thorium Boots",
+      "marketValue": 16425.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12694,
+      "name": "Plans: Thorium Helm",
+      "marketValue": 14540.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 3478,
+      "name": "Coarse Grinding Stone",
+      "marketValue": 286.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 2838,
+      "name": "Heavy Stone",
+      "marketValue": 366.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12697,
+      "name": "Plans: Radiant Boots",
+      "marketValue": 13640.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 2842,
+      "name": "Silver Bar",
+      "marketValue": 631.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 2841,
+      "name": "Bronze Bar",
+      "marketValue": 219.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 3486,
+      "name": "Heavy Grinding Stone",
+      "marketValue": 935.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12704,
+      "name": "Plans: Thorium Leggings",
+      "marketValue": 23989.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7966,
+      "name": "Solid Grinding Stone",
+      "marketValue": 890.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7971,
+      "name": "Black Pearl",
+      "marketValue": 1875.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7075,
+      "name": "Core of Earth",
+      "marketValue": 936.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7077,
+      "name": "Heart of Fire",
+      "marketValue": 9452.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12713,
+      "name": "Plans: Radiant Leggings",
+      "marketValue": 11970.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 1705,
+      "name": "Lesser Moonstone",
+      "marketValue": 684.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 2605,
+      "name": "Green Dye",
+      "marketValue": 166.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 11184,
+      "name": "Blue Power Crystal",
+      "marketValue": 566.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 11186,
+      "name": "Red Power Crystal",
+      "marketValue": 965.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 11185,
+      "name": "Green Power Crystal",
+      "marketValue": 646.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7989,
+      "name": "Plans: Mithril Spurs",
+      "marketValue": 47718.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 1206,
+      "name": "Moss Agate",
+      "marketValue": 970.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 11188,
+      "name": "Yellow Power Crystal",
+      "marketValue": 536.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7993,
+      "name": "Plans: Dazzling Mithril Rapier",
+      "marketValue": 3684.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 1529,
+      "name": "Jade",
+      "marketValue": 1171.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 12365,
+      "name": "Dense Stone",
+      "marketValue": 407.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 3859,
+      "name": "Steel Bar",
+      "marketValue": 938.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 8028,
+      "name": "Plans: Runed Mithril Hammer",
+      "marketValue": 42191.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 3860,
+      "name": "Mithril Bar",
+      "marketValue": 1245.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7909,
+      "name": "Aquamarine",
+      "marketValue": 2034.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7910,
+      "name": "Star Ruby",
+      "marketValue": 6217.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 7912,
+      "name": "Solid Stone",
+      "marketValue": 188.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 3864,
+      "name": "Citrine",
+      "marketValue": 1143.0,
+      "updatedAt": "2026-12-04T00:52:18Z"
+    },
+    {
+      "itemId": 4338,
+      "name": "Mageweave Cloth",
+      "marketValue": 487.0,
       "updatedAt": "2026-12-04T00:52:18Z"
     }
   ]
