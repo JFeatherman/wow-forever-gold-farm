@@ -60,8 +60,19 @@ BLACKSMITHING_ITEMS = {
     7909: 'Aquamarine', 7910: 'Star Ruby', 7912: 'Solid Stone', 3864: 'Citrine',
     4338: 'Mageweave Cloth'
 }
-PUBLISHED_ITEMS = {**ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS}
-SUBSET_VERSION = 4
+# Tailoring route inputs; BOP vendor patterns are not AH commodities.
+TAILORING_ITEMS = {
+    2589: 'Linen Cloth', 2592: 'Wool Cloth', 4306: 'Silk Cloth',
+    4338: 'Mageweave Cloth', 14047: 'Runecloth', 2996: 'Bolt of Linen Cloth',
+    2997: 'Bolt of Woolen Cloth', 4305: 'Bolt of Silk Cloth', 4339: 'Bolt of Mageweave',
+    14048: 'Bolt of Runecloth', 2320: 'Coarse Thread', 2321: 'Fine Thread',
+    6260: 'Blue Dye', 2604: 'Red Dye', 4291: 'Silken Thread',
+    8343: 'Heavy Silken Thread', 14341: 'Rune Thread', 4234: 'Heavy Leather',
+    8170: 'Rugged Leather', 14227: 'Ironweb Spider Silk', 11176: 'Dream Dust',
+    7910: 'Star Ruby', 14504: 'Pattern: Runecloth Shoulders',
+}
+PUBLISHED_ITEMS = {**ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS, **TAILORING_ITEMS}
+SUBSET_VERSION = 5
 
 HEADERS = ['itemId', 'name', 'marketValue', 'historical', 'avgSalePrice', 'saleRate', 'soldPerDay', 'updatedAt']
 
