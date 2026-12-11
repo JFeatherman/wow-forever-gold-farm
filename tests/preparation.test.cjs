@@ -36,7 +36,7 @@ test('accessible tabs keep Goldfarm default, preserve old DOM, support arrows/Ho
  for(const id of ['checks','alts','ar','salt-month','moon-month','gold-combined'])assert.ok(app.elements.has(id));
  let prevented=false;app.elements.get('goldfarm-tab').fire('keydown',{key:'ArrowRight',preventDefault(){prevented=true}});
  assert.ok(prevented);assert.equal(app.focus(),'prepare-tab');assert.equal(app.elements.get('goldfarm-panel').hidden,true);assert.equal(app.elements.get('prepare-tab').tabIndex,0);
- for(const [id,key,expected] of [['prepare-tab','Home','goldfarm-tab'],['goldfarm-tab','End','prepare-tab'],['prepare-tab','ArrowLeft','goldfarm-tab']]){
+ for(const [id,key,expected] of [['prepare-tab','Home','goldfarm-tab'],['goldfarm-tab','End','other-tab'],['prepare-tab','ArrowLeft','goldfarm-tab']]){
   app.elements.get(id).fire('keydown',{key,preventDefault(){}});assert.equal(app.focus(),expected);
  }
  app.elements.get('prepare-tab').fire('click');assert.equal(app.elements.get('prepare-panel').hidden,false);
@@ -82,7 +82,7 @@ test('recipe prerequisites and KEEP instructions survive data rendering',()=>{
 test('buffer rounds per alt after intermediates, multi-alt math independent of farm count',()=>{
  const app=setup(),plan=app.json('shoppingPlan(preparationRoutes().alchemy,3,10)');
  assert.deepEqual(row(plan,13422),{id:13422,base:47,reserve:5,perAlt:52,batch:156});assert.equal(row(plan,13423),undefined);assert.equal(plan.stock[13423],74);
- app.set('prep-alts',3);app.set('prep-buffer',10);assert.equal(app.elements.get('alts').value,'5');assert.equal(app.json('currentPreparation().plan').rows.find(r=>r.id===8170).batch,396);
+ app.set('prep-alts',3);app.set('prep-buffer',10);assert.equal(app.elements.get('alts').value,'5');assert.equal(app.json('currentPreparation().plan').rows.find(r=>r.id===8170),undefined);app.run("selectedProfession='leather';renderPreparation()");assert.equal(app.json('currentPreparation().plan').rows.find(r=>r.id===8170).batch,396);
 });
 test('actual snapshot, optional missing/invalid data, partial costs and complete price coverage',()=>{
  const app=setup();assert.match(app.text('prep-alchemy-batch'),/Onbekend/);app.load();assert.ok(app.text('prep-price-status').includes(realSnapshot.items[0].updatedAt));assert.doesNotMatch(app.text('prep-alchemy-batch'),/Onbekend/);
@@ -204,4 +204,13 @@ test('rendered trainer access has safe faction icons and exact rank links; Pages
   const link=access.children.find(e=>e.tagName==='A');assert.equal(link.textContent,'Trainers overzicht');assert.match(link.href,/-trainers#(apprentice|journeyman|expert|artisan)$/);
  }
  assert.match(fs.readFileSync('.github/workflows/pages.yml','utf8'),/cp -R assets _site\//);
+});
+
+test('selected profession shopping never combines professions; settings remain independent',()=>{
+ const app=setup();app.set('prep-alchemy-current',150);app.set('prep-leather-current',205);
+ assert.ok(app.json('currentPreparation().plan').rows.some(r=>r.id===3357));assert.ok(!app.json('currentPreparation().plan').rows.some(r=>r.id===8170));
+ app.run("selectedProfession='leather';renderPreparation()");assert.ok(app.json('currentPreparation().plan').rows.some(r=>r.id===8170));assert.ok(!app.json('currentPreparation().plan').rows.some(r=>r.id===3357));
+ assert.equal(app.elements.get('prep-alchemy-current').value,'150');assert.equal(app.elements.get('prep-leather-current').value,'205');
+ app.set('prep-buffer',10);const first=app.json('currentPreparation().plan').rows[0];assert.equal(first.perAlt,first.base+first.reserve);
+ assert.doesNotMatch(html,/<th>Reserve \/ alt<\/th>/);assert.match(html,/\[row.perAlt,row.batch\]/);
 });

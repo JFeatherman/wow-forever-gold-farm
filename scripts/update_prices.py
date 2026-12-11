@@ -71,8 +71,9 @@ TAILORING_ITEMS = {
     8170: 'Rugged Leather', 14227: 'Ironweb Spider Silk', 11176: 'Dream Dust',
     7910: 'Star Ruby', 14504: 'Pattern: Runecloth Shoulders',
 }
-PUBLISHED_ITEMS = {**ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS, **TAILORING_ITEMS}
-SUBSET_VERSION = 5
+MARKET_ITEMS = {251291: "Heavy Thorium Bar", 248819: "Fel Crystal", 251290: "Legionite Bar", 7082: "Essence of Air", 7078: "Essence of Fire", 7076: "Essence of Earth", 7080: "Essence of Water", 12808: "Essence of Undeath", 12803: "Living Essence", 3577: "Gold Bar", 6037: "Truesilver Bar"}
+PUBLISHED_ITEMS = {**MARKET_ITEMS, **ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS, **TAILORING_ITEMS}
+SUBSET_VERSION = 6
 
 HEADERS = ['itemId', 'name', 'marketValue', 'historical', 'avgSalePrice', 'saleRate', 'soldPerDay', 'updatedAt']
 

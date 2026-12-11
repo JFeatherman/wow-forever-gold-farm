@@ -30,19 +30,20 @@ jobs:
       - name: Test calculator handlers
         run: node --test tests/*.test.cjs
       - run: python3 scripts/update_prices.py
-      - name: Commit changed snapshot only
+      - run: python3 scripts/update_history.py
+      - name: Commit changed snapshot and history
         run: |
-          if ! git diff --quiet -- prices.json; then
+          if ! git diff --quiet -- prices.json market-history.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add -- prices.json
-            git commit -m 'Update regional TSM prices' -- prices.json
+            git add -- prices.json market-history.json
+            git commit -m 'Update regional TSM prices' -- prices.json market-history.json
             git push origin HEAD:main
           fi
       - name: Stage public files
         run: |
           mkdir _site
-          cp index.html bank-alt.html blacksmithing.html tailoring.html prices.json _site/
+          cp index.html bank-alt.html blacksmithing.html tailoring.html prices.json market-history.json guide-shell.js embed-guide.js market.js _site/
           cp -R assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
