@@ -31,13 +31,19 @@ class AllianceMigrationTest(unittest.TestCase):
         self.assertEqual(hashlib.sha256(raw).hexdigest(),'cba5ca999bf913b5dd3b760bb133a786b08f75a6e5dc4eb2460dcfbf0174bf32')
         archive=json.loads(raw);self.assertEqual(len(archive['observations']),16)
         h=json.loads(Path('market-history.json').read_text());self.assertEqual(h['source'],SOURCE)
-        self.assertEqual(len(h['observations']),1)
-        row=h['observations'][0];self.assertEqual(row['updatedAt'],'2026-12-12T11:37:26Z')
-        self.assertNotIn(row['date'],[r['date'] for r in archive['observations']])
+        self.assertGreaterEqual(len(h['observations']),1)
+        self.assertLessEqual(len(h['observations']),90)
+        regional_dates={r['date'] for r in archive['observations']}
+        for row in h['observations']:
+            self.assertGreaterEqual(row['date'],'2026-12-12')
+            self.assertNotIn(row['date'],regional_dates)
+        # Active data legitimately grows; static embedded fallbacks stay pinned to
+        # the real migration capture instead of pretending they refresh in HTML.
         prices=json.loads(Path('prices.json').read_text())
-        self.assertEqual(row['values'],{str(i['itemId']):i['marketValue'] for i in prices['items'] if i['itemId'] in ITEMS})
+        latest=h['observations'][-1]
+        self.assertEqual(latest['values'],{str(i['itemId']):i['marketValue'] for i in prices['items'] if i['itemId'] in ITEMS})
     def test_embedded_real_data_and_metadata(self):
-        snap=json.loads(Path('prices.json').read_text());by={i['itemId']:i for i in snap['items']}
+        snap=json.loads(Path('tests/fixtures/alliance-initial-prices.json').read_text());by={i['itemId']:i for i in snap['items']}
         bank=Path('bank-alt.html').read_text();capture=json.loads(re.search(r'id="captured-prices" type="application/json">(.*?)</script>',bank)[1])
         for key in ['source','sourceLastModified','fetchedAt']:self.assertEqual(capture[key],snap[key])
         self.assertEqual(len(capture['items']),25)
