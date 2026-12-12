@@ -13,7 +13,7 @@ import os
 import urllib.request
 import urllib.error
 
-SOURCE = 'https://public-data.tradeskillmaster.com/forever/eu/region/items.csv'
+SOURCE = 'https://public-data.tradeskillmaster.com/forever/eu/realm/normal-alliance/items.csv'
 ITEMS = {12360: 'Arcanite Bar', 15409: 'Refined Deeprock Salt', 12359: 'Thorium Bar', 12363: 'Arcane Crystal', 8150: 'Deeprock Salt', 14342: 'Mooncloth', 14256: 'Felcloth'}
 # Optional preparation materials: absence or unusable market value stays unknown in the UI.
 PREPARATION_ITEMS = {
@@ -44,7 +44,7 @@ BANK_ITEMS = {
     6217: 'Copper Rod', 6338: 'Silver Rod', 1210: 'Shadowgem',
     279985: 'Salvager', 11174: 'Lesser Nether Essence', 273103: 'Salvager blueprint'
 }
-# Blacksmithing uses the same bounded daily snapshot; missing optional prices stay unknown.
+# Blacksmithing uses the same bounded three-hour snapshot; missing optional prices stay unknown.
 BLACKSMITHING_ITEMS = {
     3466: 'Strong Flux', 12683: 'Plans: Thorium Belt', 12684: 'Plans: Thorium Bracers',
     2835: 'Rough Stone', 2836: 'Coarse Stone', 12693: 'Plans: Thorium Boots',
@@ -73,9 +73,9 @@ TAILORING_ITEMS = {
 }
 MARKET_ITEMS = {251291: "Heavy Thorium Bar", 248819: "Fel Crystal", 251290: "Legionite Bar", 7082: "Essence of Air", 7078: "Essence of Fire", 7076: "Essence of Earth", 7080: "Essence of Water", 12808: "Essence of Undeath", 12803: "Living Essence", 3577: "Gold Bar", 6037: "Truesilver Bar"}
 PUBLISHED_ITEMS = {**MARKET_ITEMS, **ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS, **TAILORING_ITEMS}
-SUBSET_VERSION = 6
+SUBSET_VERSION = 7
 
-HEADERS = ['itemId', 'name', 'marketValue', 'historical', 'avgSalePrice', 'saleRate', 'soldPerDay', 'updatedAt']
+HEADERS = ['itemId', 'name', 'marketValue', 'minBuyout', 'recent', 'historical', 'updatedAt']
 
 
 def iso_date(value):

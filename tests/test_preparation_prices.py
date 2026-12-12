@@ -16,7 +16,7 @@ TIME = '2026-11-23T00:59:07Z'
 
 def row(key, price='10000'):
     # Synthetic test-only values; never used to seed the published snapshot.
-    return f'{key},Test item,{price},0,0,0,0,{TIME}\n'
+    return f'{key},Test item,{price},0,0,0,{TIME}\n'
 
 
 def fixture():

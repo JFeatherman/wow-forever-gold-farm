@@ -1,15 +1,16 @@
 # WoW Forever gold guide
 
-Serve `index.html`, `bank-alt.html` and `prices.json` together on any static HTTP host. Prices are regional Forever EU marketValue in copper (10,000 copper = 1 gold), roughly daily, not realtime or realm-specific. The original seven mandatory calculator items are: Arcanite Bar, Thorium Bar, Arcane Crystal, Refined Deeprock Salt, Deeprock Salt, Mooncloth and Felcloth. The bounded published subset also requests 38 optional preparation materials and 25 optional bank-alt items (70 unique items total). Missing optional prices stay unknown; the full bulk feed is never published.
+Serve the HTML pages, JavaScript, assets, `prices.json` and `market-history.json` together on a static host. All current prices use **EU Normal – Alliance** `marketValue` in copper (10,000 copper = 1 gold): a market estimate, not guaranteed sale proceeds or minBuyout. Seven calculator items are required; the bounded optional subset stays unknown when missing. No bulk CSV is published.
 
-Pricing data from TradeSkillMaster: https://tradeskillmaster.com
-Official freely usable public data needs no API key; attribution must remain visible. Terms/documentation: https://tradeskillmaster.com/public-data. CSV: https://public-data.tradeskillmaster.com/forever/eu/region/items.csv. No HTML scraping or secrets are used.
+Pricing data from TradeSkillMaster: https://tradeskillmaster.com/forever/eu/normal-alliance . Source: https://public-data.tradeskillmaster.com/forever/eu/realm/normal-alliance/items.csv . No API key, scraping or secrets.
 
-Run `python3 scripts/update_prices.py`. It conditionally requests the CSV using the previous Last-Modified only when the existing snapshot validates and its subset version and requested IDs match. A changed subset forces a refetch; a valid conditional 304 leaves the JSON byte-identical. Invalid data or failed requests leave the previous file intact and exit nonzero. `fetchedAt` records local retrieval/seed processing time; each row's `updatedAt` is the source timestamp, not a fabricated scan time. The current snapshot was seeded from the supplied actual downloaded CSV with HTTP Last-Modified `Thu, 26 Nov 2026 00:37:29 GMT` (source row time `2026-11-25T00:57:43Z`). For a local seed, supply your downloaded CSV and its actual header using `--input path/to/items.csv --last-modified 'actual HTTP Last-Modified'`.
+Run `python3 scripts/update_prices.py`. Conditional Last-Modified reuse requires the exact source, subset version and requested IDs plus a valid snapshot; 304 preserves bytes. Failed validation/fetch preserves last good data. `fetchedAt` is local retrieval/seed processing time; `updatedAt` is TSM source time. This migration used the supplied cached CSV (Last-Modified `Sat, 12 Dec 2026 12:33:51 GMT`, source time `2026-12-12T11:37:26Z`) with `--input` and `--last-modified`.
 
-Enable GitHub Pages with GitHub Actions as its source. The workflow runs on main pushes, daily at 03:17 UTC, or manually; it commits only changed prices.json and deploys only index.html, bank-alt.html and prices.json. Failed fetches fail the workflow and retain the old deployed site. Bot token pushes do not trigger another push workflow. Scheduled runs on inactive public repositories may stop after 60 days; run manually or resume scheduling as needed.
+The existing Actions workflow conditionally fetches once per scheduled run, updates source-dated history, commits changed snapshot/history together and deploys an explicit public-file allowlist. It runs at `17 */3 * * *` UTC, on main pushes or manually. TSM updates roughly every three hours; GitHub schedules may be delayed. No exact delivery time is promised. Source data older than 48 hours receives a warning.
 
-Tests: `python3 -m unittest discover -s tests`.
+Active history was reset to the one actual Alliance observation. The previous 16 regional dates are preserved byte-identically in `docs/data/market-history-eu-region-archive.json`, a historical, non-deployed archive. Regional and Alliance observations cannot be mixed. Git seeding skips other scopes. UTC day deduplication, 90-day bounds and weekday coverage requirements remain; best weekdays are insufficient until enough Alliance dates exist.
+
+Tests: `node --test tests/*.test.cjs` and `python3 -m unittest discover -s tests -v`.
 
 The calculator shares a total Alchemy-alt count; Tailoring occupies the second primary-profession slot instead of Leatherworking. Monthly production is 15 Arcanite per total alt, 10 salt per Leatherworking alt and a conservative 7 Mooncloth per Tailoring alt (95-hour cooldown). All three products independently select AH net margin or a direct commission with player-supplied materials. Products with zero production contribute zero even without prices. One-time leveling/tool costs and essences are excluded.
 
@@ -68,11 +69,11 @@ a concrete Enchanting 1–140 guide with two bounded price comparisons, shopping
 KEEP tools. The original calculator only gains a link and a small character-level
 focus overview in Alt voorbereiden.
 
-Bank prices use the same daily `prices.json`, with a labeled, fixed 25-item real
+Bank prices use the same EU Normal – Alliance `prices.json`, with a labeled, fixed 25-item real
 TSM capture embedded for offline/download use. Online valid data takes precedence;
 missing values stay unknown. Only gold/item price overrides persist under
 `forever-bank-alt-prices-v1`; reset restores the latest loaded source. The embedded
-capture intentionally stays dated when daily online prices move on. Formulas and
+capture intentionally stays dated when online prices move on. Formulas and
 all evidence limits are documented in [bank-alt provenance](docs/bank-alt-provenance.md).
 Tests use the relevant original extracted sheet fixture in `tests/fixtures`;
 no `/reference` folder is needed to run the application or tests.

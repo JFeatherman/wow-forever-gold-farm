@@ -11,7 +11,7 @@ MODIFIED = 'Tue, 24 Nov 2026 00:37:26 GMT'
 def fixture():
     # Deliberately synthetic UNIT-test prices, never published.
     return ','.join(HEADERS) + '\n' + ''.join(
-        f'{key},{name},10000,0,0,0,0,2026-11-23T00:59:07Z\n' for key, name in ITEMS.items())
+        f'{key},{name},10000,0,0,0,2026-11-23T00:59:07Z\n' for key, name in ITEMS.items())
 
 
 class PricesTest(unittest.TestCase):

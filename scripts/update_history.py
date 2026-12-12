@@ -76,6 +76,8 @@ def update(output, prices, seed=False):
         revisions=subprocess.check_output(['git','log','--reverse','--format=%H','--','prices.json'],text=True).splitlines()
         for rev in revisions:
             snapshot=json.loads(subprocess.check_output(['git','show',rev+':prices.json'],text=True))
+            if snapshot.get('source') != SOURCE:
+                continue  # Historical regional/Horde snapshots never seed this realm.
             row=observation(snapshot,'git:'+rev+':prices.json')
             previous=next((r for r in incoming if r['updatedAt']==row['updatedAt']),None)
             if previous:
