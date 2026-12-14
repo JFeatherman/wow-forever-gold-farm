@@ -1,10 +1,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),m=require('../market.js');
-const now=Date.parse('2026-12-12T14:04:35Z'),real=JSON.parse(fs.readFileSync('prices.json')),hist=JSON.parse(fs.readFileSync('market-history.json'));
+const real=JSON.parse(fs.readFileSync('prices.json')),hist=JSON.parse(fs.readFileSync('market-history.json'));
+const now=Date.parse(real.items[0].updatedAt)+1000, historyNow=Math.max(now,Date.now());
 const observation=(day,values)=>({date:day,updatedAt:day+'T00:00:00Z',values,provenance:'git:test'});
 test('real source validates, snapshot has required new optional subset and no aggregate history',()=>{const p=m.snapshot(real,now);assert.equal(p.stale,false);for(const r of m.recipes)assert.ok(Object.hasOwn(p.values,r.output));assert.ok(!JSON.stringify(hist).includes('historical'));});
 test('history uses UTC source days, rejects bad/duplicate/negative/nonfinite/future/wrong-scope observations',()=>{
- assert.ok(m.history(hist,now).length===1);const a=observation('2026-12-01',{'12360':0});
- for(const row of [{...a,date:'2026-12-02'},{...a,updatedAt:'2026-12-13T00:00:00Z'},{...a,values:{12360:-1}},{...a,values:{12360:Infinity}},{...a,provenance:''}])assert.throws(()=>m.history({...hist,observations:[row]},now));
+ assert.ok(m.history(hist,historyNow).length>=1);const a=observation('2026-12-01',{'12360':0});
+ for(const row of [{...a,date:'2026-12-02'},{...a,updatedAt:new Date(now+86400000).toISOString()},{...a,values:{12360:-1}},{...a,values:{12360:Infinity}},{...a,provenance:''}])assert.throws(()=>m.history({...hist,observations:[row]},now));
  assert.throws(()=>m.history({...hist,observations:[a,a]},now));assert.throws(()=>m.snapshot({...real,source:'realm'},now));
  const bad=structuredClone(real);bad.items.push(bad.items[0]);assert.throws(()=>m.snapshot(bad,now));
 });
@@ -37,4 +38,4 @@ test('all material tables omit reserve column, keep unit editors and total quant
  for(const file of ['tailoring.html','blacksmithing.html']){const html=fs.readFileSync(file,'utf8');assert.match(html,/class="selected-route"/);assert.match(html,/embed-guide.js/);}
 });
 
-test('Alliance scope guard rejects regional and Horde prices and histories',()=>{for(const source of [real.source.replace('realm/normal-alliance','region'),real.source.replace('normal-alliance','normal-horde')]){assert.throws(()=>m.snapshot({...real,source},now));assert.throws(()=>m.history({...hist,source},now));}assert.equal(m.history(hist,now).length,1);for(const product of m.products){const result=m.compare(m.history(hist,now),product,5);assert.equal(result.buy.adequate,false);assert.equal(result.sell.adequate,false);}});
+test('Alliance scope guard rejects regional and Horde prices and histories',()=>{for(const source of [real.source.replace('realm/normal-alliance','region'),real.source.replace('normal-alliance','normal-horde')]){assert.throws(()=>m.snapshot({...real,source},now));assert.throws(()=>m.history({...hist,source},now));}assert.ok(m.history(hist,historyNow).length>=1);for(const product of m.products){const result=m.compare(m.history(hist,historyNow),product,5);assert.equal(result.buy.adequate,result.buy.counts.every(n=>n>=3));assert.equal(result.sell.adequate,result.sell.counts.every(n=>n>=3));}});

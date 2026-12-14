@@ -82,8 +82,8 @@ test('actual embedded fallback, localStorage zero/blank/invalid/reset and focus 
  const app=dom();assert.match(app.text('price-status'),/OFFLINE FALLBACK/);assert.ok(app.text('price-status').includes(captured.items[0].updatedAt));
  assert.equal(captured.items.length,Object.keys(B.ITEMS).length);assert.ok(captured.items.length<snapshot.items.length);
  // The offline capture intentionally stays fixed when daily prices.json moves on.
- if(captured.sourceLastModified===snapshot.sourceLastModified)for(const item of captured.items)assert.deepEqual(item,snapshot.items.find(i=>i.itemId===item.itemId));
- assert.equal(B.validateSnapshot(captured).updatedAt,snapshot.items[0].updatedAt);
+ for(const item of captured.items)assert.deepEqual(item,require('./fixtures/alliance-initial-prices.json').items.find(i=>i.itemId===item.itemId));
+ assert.equal(B.validateSnapshot(captured).updatedAt,require('./fixtures/alliance-initial-prices.json').items[0].updatedAt);
  const input=app.elements.get('price-11083');input.focus();app.set('price-11083',0);assert.equal(app.focused(),input);assert.equal(app.elements.get('price-11083'),input);
  assert.equal(JSON.parse(app.storage.get(B.STORAGE))[11083],0);assert.equal(dom(app.storage).elements.get('price-11083').value,0);
  app.set('price-11083',-1);assert.equal(input.attributes['aria-invalid'],'true');assert.match(app.elements.get('brackets').children[0].children[2].textContent,/Onbekend/);

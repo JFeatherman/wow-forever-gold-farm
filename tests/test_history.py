@@ -50,8 +50,9 @@ class HistoryTest(unittest.TestCase):
             self.assertEqual(out.read_bytes(),before)
     def test_committed_seed_is_real_bounded_and_provenanced(self):
         h=json.loads(Path('market-history.json').read_text());self.assertEqual(merge(h,[]),h)
-        self.assertEqual(len(h['observations']),1)
-        self.assertEqual(h['observations'][0]['date'],'2026-12-12')
+        self.assertGreaterEqual(len(h['observations']),1)
+        self.assertLessEqual(len(h['observations']),90)
+        self.assertTrue(all(r['date'] >= '2026-12-12' for r in h['observations']))
         self.assertTrue(all(r['provenance']=='snapshot:prices.json' for r in h['observations']))
         self.assertTrue(all(set(r['values'])<=set(map(str,IDS)) for r in h['observations']))
     def test_seed_provenance_matches_actual_git_contents(self):
