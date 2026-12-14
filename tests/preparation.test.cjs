@@ -25,7 +25,7 @@ function setup(storage=new Map()){
   for(const [,key,value] of match[0].matchAll(/([\w-]+)="([^"]*)"/g))e.setAttribute(key,value);
  }
  for(const [id,value] of Object.entries({'gold-mode':'ah','salt-mode':'ah','moon-mode':'ah','prep-target':'production','prep-route':'oil'}))elements.get(id).value=value;
- const context=vm.createContext({document:{getElementById:id=>elements.get(id),querySelector:s=>elements.get(s.slice(1)),createElement:element},localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},Intl,Date,fetch:async()=>{throw Error('offline')}});
+ const context=vm.createContext({window:{},document:{getElementById:id=>elements.get(id),querySelector:s=>elements.get(s.slice(1)),createElement:element},localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)},Intl,Date,fetch:async()=>{throw Error('offline')}});
  for(const script of scripts)new vm.Script(script).runInContext(context);
  return {elements,storage,run:code=>vm.runInContext(code,context),json:code=>JSON.parse(vm.runInContext('JSON.stringify('+code+')',context)),set(id,value,type='change'){const e=elements.get(id);e.value=String(value);e.fire(type)},text:id=>elements.get(id).textContent,focus:()=>focused,load(snapshot=realSnapshot){vm.runInContext('receivePreparationPrices('+JSON.stringify(snapshot)+')',context)}};
 }
@@ -36,7 +36,7 @@ test('accessible tabs keep Goldfarm default, preserve old DOM, support arrows/Ho
  for(const id of ['checks','alts','ar','salt-month','moon-month','gold-combined'])assert.ok(app.elements.has(id));
  let prevented=false;app.elements.get('goldfarm-tab').fire('keydown',{key:'ArrowRight',preventDefault(){prevented=true}});
  assert.ok(prevented);assert.equal(app.focus(),'prepare-tab');assert.equal(app.elements.get('goldfarm-panel').hidden,true);assert.equal(app.elements.get('prepare-tab').tabIndex,0);
- for(const [id,key,expected] of [['prepare-tab','Home','goldfarm-tab'],['goldfarm-tab','End','other-tab'],['prepare-tab','ArrowLeft','goldfarm-tab']]){
+ for(const [id,key,expected] of [['prepare-tab','Home','goldfarm-tab'],['goldfarm-tab','End','crafting-tab'],['crafting-tab','ArrowRight','goldfarm-tab'],['goldfarm-tab','ArrowLeft','crafting-tab'],['prepare-tab','ArrowLeft','goldfarm-tab']]){
   app.elements.get(id).fire('keydown',{key,preventDefault(){}});assert.equal(app.focus(),expected);
  }
  app.elements.get('prepare-tab').fire('click');assert.equal(app.elements.get('prepare-panel').hidden,false);

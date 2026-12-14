@@ -20,26 +20,44 @@ test('independent settings persist valid zero, safely restore corrupt fields and
 });
 test('tiny signed margins remain visible',()=>{a.match(c.money(.0001),/0,0001/);a.match(c.money(-.0001),/-0,0001/);a.notEqual(c.money(.000001),c.money(0));a.match(c.money(-.000001),/-/);a.equal(c.money(null),'Onbekend');});
 test('real optional cooking subset, source and timestamps validate',()=>{const data=require('../prices.json'),feed=m.snapshot(data,Date.parse(data.items[0].updatedAt)+1000);a.equal(data.subsetVersion,8);for(const id of [13754,13927,3685,3665])a.ok(data.requestedItemIds.includes(id));a.equal(c.resolve('',999999,feed),null);});
-function dom(storage=new Map(),online=null){
- const vm=require('node:vm'),fs=require('node:fs'),elements=new Map();let focused=null;
- const element=id=>({id,value:'',dataset:{},listeners:{},innerHTML:'',textContent:'',addEventListener(t,fn){this.listeners[t]=fn;},focus(){focused=this;}});
+function dom(storage=new Map(),online=null,hash=''){
+ const vm=require('node:vm'),fs=require('node:fs'),elements=new Map(),handlers={};let focused=null,selected=null;
+ const element=id=>({id,value:'',dataset:{},listeners:{},attributes:{},hidden:false,innerHTML:'',textContent:'',addEventListener(t,fn){this.listeners[t]=fn;},setAttribute(k,v){this.attributes[k]=String(v);},focus(){focused=this;}});
  const root=element('cooking-content');elements.set(root.id,root);
  root.querySelectorAll=()=>['batch','rank','fee','fishRaw','fishSale','eggRaw','fishSpice','eggSpice'].map(k=>{const el=element('cooking-'+k);el.dataset.cooking=k;elements.set(el.id,el);return el;});
  const document={getElementById(id){if(!elements.has(id))elements.set(id,element(id));return elements.get(id);},get activeElement(){return focused;}};
- const context=vm.createContext({document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>{if(!online)throw Error('offline');return {ok:true,json:async()=>online};},ForeverMarket:m,Date});
+ const location={hash};
+ const context=vm.createContext({document,location,history:{replaceState(a,b,value){location.hash=value;}},selectSiteTab(i){selected=i;},addEventListener(k,fn){handlers[k]=fn;},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},fetch:async()=>{if(!online)throw Error('offline');return {ok:true,json:async()=>online};},ForeverMarket:m,Date});
+ context.window=context;
  vm.runInContext(fs.readFileSync('cooking.js','utf8'),context);
- return {elements,storage,document,set(k,v){const el=elements.get('cooking-'+k);el.value=String(v);el.listeners.input();},reset(){elements.get('cooking-reset').onclick();}};
+ return {elements,storage,document,location,get selected(){return selected;},set(k,v){const el=elements.get('cooking-'+k);el.value=String(v);el.listeners.input();},mode(name){elements.get('cooking-'+name).onclick();},hash(value){location.hash=value;handlers.hashchange();},reset(){elements.get('cooking-reset').onclick();}};
 }
 test('actual handlers: stable focused price editor, persistence, invalid blocking, offline reset',async()=>{
  const app=dom();await new Promise(r=>setImmediate(r));const editor=app.elements.get('cooking-fishRaw');editor.focus();
  app.set('fishRaw',.01);app.set('fishSale',.03);app.set('eggRaw',.014);app.set('batch',200);app.set('rank',5);
- a.equal(app.document.activeElement,editor);a.equal(app.elements.get(editor.id),editor);a.match(app.elements.get('cooking-fish-results').innerHTML,/300/);a.match(app.elements.get('cooking-egg-results').innerHTML,/Zonder procs verlies/);
+ a.equal(app.document.activeElement,editor);a.equal(app.elements.get(editor.id),editor);a.match(app.elements.get('cooking-fish-results').innerHTML,/300/);a.match(app.elements.get('cooking-egg-results').innerHTML,/zonder procs verlies/i);
  const loaded=dom(app.storage);a.equal(loaded.elements.get('cooking-rank').value,5);a.equal(loaded.elements.get('cooking-batch').value,200);
- app.set('fishSale',0);a.equal(JSON.parse(app.storage.get(c.KEY)).fishSale,0);a.match(app.elements.get('cooking-fish-results').innerHTML,/Niet winstgevend/);
- app.set('batch',0);a.match(app.elements.get('cooking-fish-results').textContent,/geblokkeerd/);a.equal(JSON.parse(app.storage.get(c.KEY)).batch,200);
+ app.set('fishSale',0);a.equal(JSON.parse(app.storage.get(c.KEY)).fishSale,0);a.match(app.elements.get('cooking-fish-results').innerHTML,/Verlies/);
+ app.set('batch',0);a.match(app.elements.get('cooking-fish-results').innerHTML,/geblokkeerd/);a.equal(JSON.parse(app.storage.get(c.KEY)).batch,200);
  app.reset();a.equal(app.elements.get('cooking-fishRaw').value,'');a.equal(app.elements.get('cooking-fishSpice').value,.016);a.equal(app.elements.get('cooking-eggSpice').value,.004);a.match(app.elements.get('cooking-fish-results').innerHTML,/Onbekend/);a.equal(app.storage.has(c.KEY),false);a.equal(app.elements.get(editor.id),editor);
  a.equal(dom(new Map([[c.KEY,'{corrupt']])).elements.get('cooking-rank').value,0);
 });
 test('actual same-origin source handler fills current values without replacing controls',async()=>{
- const app=dom(new Map(),require('../prices.json')),editor=app.elements.get('cooking-fishRaw');editor.focus();await new Promise(r=>setImmediate(r));a.match(app.elements.get('cooking-status').textContent,/brontijd/);a.equal(app.document.activeElement,editor);a.doesNotMatch(app.elements.get('cooking-fish-prices').textContent,/Onbekend/);
+ const app=dom(new Map(),require('../prices.json')),editor=app.elements.get('cooking-fishRaw');editor.focus();await new Promise(r=>setImmediate(r));a.match(app.elements.get('cooking-status').textContent,/EU Normal/);a.match(app.elements.get('cooking-timestamps').textContent,/brontijd/);a.equal(app.document.activeElement,editor);a.doesNotMatch(app.elements.get('cooking-fish-prices').textContent,/Onbekend/);
+});
+test('approved two-flow view preserves selection and routes legacy/new share hashes',()=>{
+ const app=dom();a.equal(app.elements.get('cooking-egg-flow').hidden,false);a.equal(app.elements.get('cooking-fish-flow').hidden,true);
+ a.match(app.elements.get('cooking-content').innerHTML,/Buy → Craft → Vendor/);a.match(app.elements.get('cooking-content').innerHTML,/Buy → Craft → Post/);
+ app.mode('post');a.equal(app.location.hash,'#crafting-flips-post');a.equal(app.elements.get('cooking-egg-flow').hidden,true);a.equal(app.elements.get('cooking-fish-flow').hidden,false);
+ const restored=dom(app.storage);a.equal(restored.elements.get('cooking-fish-flow').hidden,false);
+ app.hash('#cooking');a.equal(app.selected,3);app.hash('#crafting-flips-vendor');a.equal(app.elements.get('cooking-egg-flow').hidden,false);a.equal(app.elements.get('cooking-vendor').attributes['aria-pressed'],'true');
+});
+test('three stages reconcile vendor cost/output/profit and normalize coin boundaries',()=>{
+ const app=dom();app.set('batch',100);app.set('rank',5);app.set('eggRaw',.014);
+ const html=app.elements.get('cooking-egg-results').innerHTML;
+ a.equal((html.match(/data-stage=/g)||[]).length,3);a.equal((html.match(/class="cooking-outcome"/g)||[]).length,1);
+ a.match(html,/100 × Raptor Egg/);a.match(html,/100 × Hot Spices/);a.match(html,/150 × Curiously Tasty Omelet/);
+ a.match(html,/1g 80s/);a.match(html,/2g 25s/);a.match(html,/45s/);a.doesNotMatch(html,/100c/);
+ a.match(app.elements.get('cooking-egg-advanced').textContent,/Zonder proc/);app.set('fee',100);a.match(app.elements.get('cooking-egg-results').innerHTML,/45s/);
+ app.set('eggRaw',.1);a.match(app.elements.get('cooking-egg-results').innerHTML,/−/);
 });
