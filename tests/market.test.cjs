@@ -15,8 +15,8 @@ test('coverage requires 3 dates for EACH weekday, not aggregate samples; complet
  c=m.compare(rows,p,5);assert.equal(c.buy.adequate,true);assert.equal(c.buy.weekdays.length,7);assert.equal(c.sell.weekdays.length,7);assert.equal(c.buy.observed.length,21);assert.equal(c.sell.observed[0].value,4.75);
  delete rows[0].values[12363];c=m.compare(rows,p,5);assert.equal(c.buy.adequate,false);assert.equal(c.sell.adequate,true);assert.equal(c.buy.samples,20);
 });
-test('observed min basket and max net output dates include ties; zero is genuine',()=>{
- const rows=[observation('2026-12-01',{14256:0,14342:100000}),observation('2026-12-02',{14256:10000,14342:200000}),observation('2026-12-03',{14256:0,14342:200000})];
+test('observed min basket and max net output dates include ties',()=>{
+ const rows=[observation('2026-12-01',{14256:500,14342:100000}),observation('2026-12-02',{14256:10000,14342:200000}),observation('2026-12-03',{14256:500,14342:200000})];
  const c=m.compare(rows,m.products[2],5);assert.deepEqual(c.buy.observed.map(x=>x.date),['2026-12-01','2026-12-03']);assert.equal(c.sell.observed[0].value,19);assert.equal(c.buy.weekdays.length,0);
 });
 test('source verified direct reagent recipes, fees and theoretical per-cooldown ranking',()=>{
@@ -39,3 +39,17 @@ test('all material tables omit reserve column, keep unit editors and total quant
 });
 
 test('Alliance scope guard rejects regional and Horde prices and histories',()=>{for(const source of [real.source.replace('realm/normal-alliance','region'),real.source.replace('normal-alliance','normal-horde')]){assert.throws(()=>m.snapshot({...real,source},now));assert.throws(()=>m.history({...hist,source},now));}assert.ok(m.history(hist,historyNow).length>=1);for(const product of m.products){const result=m.compare(m.history(hist,historyNow),product,5);assert.equal(result.buy.adequate,result.buy.counts.every(n=>n>=3));assert.equal(result.sell.adequate,result.sell.counts.every(n=>n>=3));}});
+test('legacy history and snapshots are rejected, invalid listings never use marketValue',()=>{
+ const legacy=require('../docs/data/market-history-alliance-marketValue-archive.json');
+ assert.throws(()=>m.history(legacy,historyNow));
+ assert.throws(()=>m.history({...hist,priceField:'marketValue'},historyNow));
+ assert.throws(()=>m.snapshot({...real,priceField:undefined},now));
+ for(const minBuyout of [0,null,undefined,-1,Infinity,'10']){
+  for(const itemId of [12359,12360]){
+   const data=structuredClone(real);
+   Object.assign(data.items.find(i=>i.itemId===itemId),{minBuyout,marketValue:99999});
+   const feed=m.snapshot(data,now);
+   assert.equal(m.rank(feed,[17187],5).find(r=>r.id===17187).profit,null);
+  }
+ }
+});

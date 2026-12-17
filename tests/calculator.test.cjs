@@ -30,3 +30,17 @@ test('all-direct works offline and independent AH formulas and fees contribute',
 test('current real snapshot validates all seven IDs and rejects missing Mooncloth',()=>{
  const app=setup(),snapshot=JSON.parse(fs.readFileSync('prices.json','utf8'));app.run('validateSnapshot('+JSON.stringify(snapshot)+')');snapshot.items=snapshot.items.filter(item=>item.itemId!==14342);assert.throws(()=>app.run('validateSnapshot('+JSON.stringify(snapshot)+')'));
 });
+test('unknown input or output disables only affected margins and the combined total',()=>{
+ const app=setup(),data=structuredClone(require('./fixtures/alliance-buyout-prices.json'));
+ for(const id of [12360,12363]){
+  const item=data.items.find(i=>i.itemId===id),original=item.minBuyout;
+  Object.assign(item,{minBuyout:0,marketValue:50000});
+  app.run('prices=validateSnapshot('+JSON.stringify(data)+').prices;calculateGold()');
+  assert.equal(app.text('gold-per-bar'),'—');
+  assert.equal(app.text('gold-combined'),'—');
+  assert.notEqual(app.text('salt-per-unit'),'—');
+  item.minBuyout=original;
+ }
+ delete data.priceField;
+ assert.throws(()=>app.run('validateSnapshot('+JSON.stringify(data)+')'));
+});

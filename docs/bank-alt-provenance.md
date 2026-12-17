@@ -67,22 +67,10 @@ never recreate input controls.
 ## Actual TSM snapshot
 
 **Pricing data from TradeSkillMaster** — [public data](https://tradeskillmaster.com/public-data),
-[official Forever EU regional CSV](https://public-data.tradeskillmaster.com/forever/eu/region/items.csv).
-The supplied actual CSV was processed on 26 November 2026. HTTP Last-Modified:
-`Thu, 26 Nov 2026 00:37:29 GMT`; source row updatedAt:
-`2026-11-25T00:57:43Z`. Initial fetchedAt / processing time:
-`2026-11-26T18:57:32.609690Z`. These are distinct timestamps, not realtime scans.
-
-The updater's subset version is now 3. Its original seven mandatory items and
-38 optional preparation items are preserved; 25 optional bank items are added
-(15 sheet materials, Enchanting 140 supplies, Greater Magic conversion reference,
-Salvager, Lesser Nether and blueprint). Soul Dust overlaps leveling and model
-uses, so it is requested once. Initial output has all **70** requested prices.
-Only this bounded subset is published, never the full feed. Invalid optional
-market values are omitted; missing optional rows remain unknown. Duplicate
-published rows and invalid/inconsistent timestamps fail validation. Existing
-subset/version/ID validation forces a fetch when expanding the subset; validated
-matching snapshots can reuse 304 without changing bytes.
+[official EU Normal – Alliance CSV](https://public-data.tradeskillmaster.com/forever/eu/realm/normal-alliance/items.csv).
+The pinned capture uses TSM `minBuyout` at `2026-12-17T21:03:17Z`.
+The updater requests 25 optional bank items within subset v9. It omits missing,
+zero and invalid buyouts. See the README for cache and capture provenance.
 
 `bank-alt.html` embeds only the initial **25-item bank subset** with actual
 metadata. Same-origin `prices.json` takes precedence when valid, including unknowns

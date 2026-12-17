@@ -10,7 +10,7 @@ class BlacksmithingPrices(unittest.TestCase):
         self.assertTrue(set(BLACKSMITHING_ITEMS)<=set(PUBLISHED_ITEMS))
         for item in BLACKSMITHING_ITEMS:
             zero={i['itemId']:i for i in parse_csv(fixture()+row(item,'0'))}
-            self.assertEqual(zero[item]['marketValue'],0)
+            self.assertNotIn(item,zero)
             self.assertNotIn(item,{i['itemId'] for i in parse_csv(fixture()+row(item,'NaN'))})
             with self.assertRaises(ValueError):
                 parse_csv(fixture()+row(item)+row(item))

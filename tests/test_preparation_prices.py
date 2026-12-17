@@ -16,7 +16,7 @@ TIME = '2026-11-23T00:59:07Z'
 
 def row(key, price='10000'):
     # Synthetic test-only values; never used to seed the published snapshot.
-    return f'{key},Test item,{price},0,0,0,{TIME}\n'
+    return f'{key},Test item,999,{price},0,0,{TIME}\n'
 
 
 def fixture():
@@ -35,13 +35,13 @@ class Response(io.BytesIO):
 class PreparationPricesTest(unittest.TestCase):
     def test_optional_subset_missing_and_invalid_stays_partial(self):
         self.assertEqual(len(parse_csv(fixture())), 7)
-        for value in ['NaN', 'Infinity', '-1', 'not a price']:
+        for value in ['0', '', 'NaN', 'Infinity', '-1', 'not a price']:
             parsed = parse_csv(fixture() + row(765, value))
             self.assertEqual({item['itemId'] for item in parsed}, set(ITEMS))
-        for value in ['0', '12345']:
+        for value in ['12345', '321']:
             parsed = parse_csv(fixture() + row(765, value) + row(999999, '555'))
             self.assertEqual(len(parsed), 8)
-            self.assertEqual(parsed[-1]['marketValue'], float(value))
+            self.assertEqual(parsed[-1]['minBuyout'], float(value))
             self.assertNotIn(999999, {item['itemId'] for item in parsed})
         # A missing original calculator item still invalidates the whole response.
         with self.assertRaises(ValueError):
@@ -60,6 +60,8 @@ class PreparationPricesTest(unittest.TestCase):
             del legacy['requestedItemIds']
             variants.append(legacy)
             variants.append({**good, 'requestedItemIds': sorted(ITEMS)})
+            variants.append({k:v for k,v in good.items() if k != 'priceField'})
+            variants.append({**good, 'priceField': 'marketValue'})
             variants.append({**good, 'subsetVersion': SUBSET_VERSION - 1})
             variants.append({**good, 'items': good['items'][1:]})
             variants.append({**good, 'items': good['items'] + [good['items'][0]]})
@@ -109,7 +111,7 @@ class PreparationPricesTest(unittest.TestCase):
 
             self.assertFalse(update(path, opener=unchanged))
             self.assertEqual(path.read_bytes(), original)
-            for broken in [fixture().replace(row(12360), ''), fixture().replace('10000', 'NaN', 1)]:
+            for broken in [fixture().replace(row(12360), ''), fixture().replace('updatedAt', 'bad', 1)]:
                 with self.assertRaises(ValueError):
                     update(path, opener=lambda request, timeout: Response(broken))
                 self.assertEqual(path.read_bytes(), original)

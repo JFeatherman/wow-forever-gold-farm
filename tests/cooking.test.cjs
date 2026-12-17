@@ -19,7 +19,7 @@ test('independent settings persist valid zero, safely restore corrupt fields and
  const s={...c.defaults(),batch:42,rank:5,fishRaw:0,fishSale:.03,eggSpice:0};a.deepEqual(c.settings(JSON.parse(JSON.stringify(s))),s);a.deepEqual(c.settings(null),c.defaults());a.deepEqual(c.settings({batch:0,rank:6,fee:101,fishRaw:-1,eggSpice:null}),c.defaults());a.equal(c.settings({batch:1.5}).batch,100);a.notEqual(c.KEY,'forever-known-transmutes');
 });
 test('tiny signed margins remain visible',()=>{a.match(c.money(.0001),/0,0001/);a.match(c.money(-.0001),/-0,0001/);a.notEqual(c.money(.000001),c.money(0));a.match(c.money(-.000001),/-/);a.equal(c.money(null),'Onbekend');});
-test('real optional cooking subset, source and timestamps validate',()=>{const data=require('../prices.json'),feed=m.snapshot(data,Date.parse(data.items[0].updatedAt)+1000);a.equal(data.subsetVersion,8);for(const id of [13754,13927,3685,3665])a.ok(data.requestedItemIds.includes(id));a.equal(c.resolve('',999999,feed),null);});
+test('real optional cooking subset, source and timestamps validate',()=>{const data=require('../prices.json'),feed=m.snapshot(data,Date.parse(data.items[0].updatedAt)+1000);a.equal(data.subsetVersion,9);for(const id of [13754,13927,3685,3665])a.ok(data.requestedItemIds.includes(id));a.equal(c.resolve('',999999,feed),null);});
 function dom(storage=new Map(),online=null,hash=''){
  const vm=require('node:vm'),fs=require('node:fs'),elements=new Map(),handlers={};let focused=null,selected=null;
  const element=id=>({id,value:'',dataset:{},listeners:{},attributes:{},hidden:false,innerHTML:'',textContent:'',addEventListener(t,fn){this.listeners[t]=fn;},setAttribute(k,v){this.attributes[k]=String(v);},focus(){focused=this;}});

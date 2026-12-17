@@ -7,17 +7,28 @@ import unittest
 from scripts.update_history import observation, merge, update, IDS, SOURCE
 
 NOW=datetime(2026,12,11,12,tzinfo=timezone.utc)
-def snap(stamp='2026-12-10T01:00:00Z',value=0):
-    return {'source':SOURCE,'items':[{'itemId':k,'marketValue':value,'updatedAt':stamp} for k in IDS]}
-def empty():return {'schemaVersion':1,'source':SOURCE,'observations':[]}
+def snap(stamp='2026-12-10T01:00:00Z',value=1):
+    return {'priceField':'minBuyout','source':SOURCE,'items':[{'itemId':k,'minBuyout':value,'updatedAt':stamp} for k in IDS]}
+def empty():return {'schemaVersion':2,'priceField':'minBuyout','source':SOURCE,'observations':[]}
 class HistoryTest(unittest.TestCase):
     def test_real_source_time_utc_and_provenance(self):
         r=observation(snap('2026-12-10T23:30:00-02:00'),'git:abc:prices.json',NOW)
         # Date is from the source timezone normalized to UTC, never commit/fetch date.
         self.assertEqual(r['date'],'2026-12-11');self.assertEqual(r['provenance'],'git:abc:prices.json')
         self.assertEqual(set(r['values']),set(map(str,IDS)))
+    def test_unknown_buyouts_and_legacy_series(self):
+        data = snap()
+        data['items'][0]['minBuyout'] = None
+        self.assertNotIn(str(IDS[0]), observation(data, 'test', NOW)['values'])
+        self.assertIsNone(observation(snap(value=None), 'test', NOW))
+        del data['priceField']
+        with self.assertRaises(ValueError):
+            observation(data, 'legacy', NOW)
+        with self.assertRaises(ValueError):
+            merge(json.loads(Path('docs/data/market-history-alliance-marketValue-archive.json').read_text()), [])
+
     def test_bad_values_and_duplicate_ids(self):
-        for value in [-1,float('nan'),float('inf'),True,'0',None]:
+        for value in [0,-1,float('nan'),float('inf'),True,'0']:
             with self.assertRaises((ValueError,TypeError)):observation(snap(value=value),'snapshot:prices.json',NOW)
         data=snap();data['items'].append(data['items'][0])
         with self.assertRaises(ValueError):observation(data,'p',NOW)

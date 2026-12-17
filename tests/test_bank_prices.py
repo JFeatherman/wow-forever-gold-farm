@@ -20,7 +20,7 @@ class BankPricesTest(unittest.TestCase):
             for invalid in ['NaN', 'Infinity', '-1', 'oops']:
                 self.assertNotIn(key, {i['itemId'] for i in parse_csv(fixture() + row(key, invalid))})
             parsed = {i['itemId']: i for i in parse_csv(fixture() + row(key, '0'))}
-            self.assertEqual(parsed[key]['marketValue'], 0)
+            self.assertNotIn(key, parsed)
             with self.assertRaises(ValueError):
                 parse_csv(fixture() + row(key) + row(key))
 

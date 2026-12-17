@@ -89,7 +89,7 @@ test('actual snapshot, optional missing/invalid data, partial costs and complete
  assert.ok(app.json('currentPreparation().plan').rows.every(r=>app.elements.get('prep-price-'+r.id).placeholder!=='Onbekend'));
  const partial=structuredClone(realSnapshot);partial.items=partial.items.filter(item=>item.itemId!==765);app.load(partial);assert.match(app.text('prep-alchemy-batch'),/Onbekend.*bekend deel/);assert.equal(app.elements.get('prep-price-765').placeholder,'Onbekend');
  app.run('validateSnapshot('+JSON.stringify(partial)+')'); // Original seven remain sufficient.
- for(const value of [-1,'oops',null]){const bad=structuredClone(realSnapshot);bad.items.find(i=>i.itemId===765).marketValue=value;app.load(bad);assert.equal(app.run('prepPrice(765)'),null)}
+ for(const value of [-1,'oops',null]){const bad=structuredClone(realSnapshot);bad.items.find(i=>i.itemId===765).minBuyout=value;app.load(bad);assert.equal(app.run('prepPrice(765)'),null)}
  app.run('receivePreparationPrices({...'+JSON.stringify(realSnapshot)+',source:"untrusted"})');assert.equal(app.run('prepPrice(765)'),null);
 });
 test('price override zero, invalid input, persistence, local scope, blank and reset',()=>{

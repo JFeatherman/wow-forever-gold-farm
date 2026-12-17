@@ -15,7 +15,7 @@ import urllib.error
 
 SOURCE = 'https://public-data.tradeskillmaster.com/forever/eu/realm/normal-alliance/items.csv'
 ITEMS = {12360: 'Arcanite Bar', 15409: 'Refined Deeprock Salt', 12359: 'Thorium Bar', 12363: 'Arcane Crystal', 8150: 'Deeprock Salt', 14342: 'Mooncloth', 14256: 'Felcloth'}
-# Optional preparation materials: absence or unusable market value stays unknown in the UI.
+# Optional preparation materials: absence or unusable buyout stays unknown in the UI.
 PREPARATION_ITEMS = {
     2934: 'Ruined Leather Scraps', 2318: 'Light Leather', 783: 'Light Hide',
     2319: 'Medium Leather', 4232: 'Medium Hide', 4235: 'Heavy Hide',
@@ -74,7 +74,8 @@ TAILORING_ITEMS = {
 MARKET_ITEMS = {251291: "Heavy Thorium Bar", 248819: "Fel Crystal", 251290: "Legionite Bar", 7082: "Essence of Air", 7078: "Essence of Fire", 7076: "Essence of Earth", 7080: "Essence of Water", 12808: "Essence of Undeath", 12803: "Living Essence", 3577: "Gold Bar", 6037: "Truesilver Bar"}
 COOKING_ITEMS = {13754: "Raw Glossy Mightfish", 13927: "Cooked Glossy Mightfish", 3685: "Raptor Egg", 3665: "Curiously Tasty Omelet"}
 PUBLISHED_ITEMS = {**MARKET_ITEMS, **ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS, **TAILORING_ITEMS, **COOKING_ITEMS}
-SUBSET_VERSION = 8
+SUBSET_VERSION = 9
+PRICE_FIELD = 'minBuyout'
 
 HEADERS = ['itemId', 'name', 'marketValue', 'minBuyout', 'recent', 'historical', 'updatedAt']
 
@@ -113,14 +114,14 @@ def parse_csv(text):
             raise ValueError('Duplicate published item')
         seen.add(item_id)
         try:
-            price = float(row['marketValue'])
-            if not math.isfinite(price) or price < 0:
-                raise ValueError('Invalid marketValue')
+            price = float(row[PRICE_FIELD])
+            if not math.isfinite(price) or price <= 0:
+                raise ValueError('Invalid minBuyout')
         except ValueError:
-            if item_id in ITEMS:
-                raise
-            continue
-        found[item_id] = {'itemId': item_id, 'name': PUBLISHED_ITEMS[item_id], 'marketValue': price, 'updatedAt': row['updatedAt']}
+            if item_id not in ITEMS:
+                continue
+            price = None
+        found[item_id] = {'itemId': item_id, 'name': PUBLISHED_ITEMS[item_id], PRICE_FIELD: price, 'updatedAt': row['updatedAt']}
     if not set(ITEMS).issubset(found) or len(timestamps) != 1:
         raise ValueError('Missing items or inconsistent source timestamps')
     return [found[key] for key in PUBLISHED_ITEMS if key in found]
@@ -129,16 +130,17 @@ def parse_csv(text):
 def reusable_snapshot(previous):
     """Only conditionally reuse a validated snapshot requested with this exact subset."""
     try:
-        if (previous['source'] != SOURCE or previous['subsetVersion'] != SUBSET_VERSION
+        if (previous['priceField'] != PRICE_FIELD or previous['source'] != SOURCE or previous['subsetVersion'] != SUBSET_VERSION
                 or previous['requestedItemIds'] != sorted(PUBLISHED_ITEMS)):
             return False
         iso_date(previous['fetchedAt'])
         last_modified(previous['sourceLastModified'])
         seen, times = set(), set()
         for item in previous['items']:
-            key, price = item['itemId'], item['marketValue']
-            if (key not in PUBLISHED_ITEMS or key in seen or isinstance(price, bool)
-                    or not isinstance(price, (int, float)) or not math.isfinite(price) or price < 0):
+            key, price = item['itemId'], item[PRICE_FIELD]
+            if (key not in PUBLISHED_ITEMS or key in seen or not (
+                    (price is None and key in ITEMS) or
+                    (type(price) in (int, float) and math.isfinite(price) and price > 0))):
                 return False
             iso_date(item['updatedAt'])
             times.add(item['updatedAt'])
@@ -181,7 +183,7 @@ def update(output, input_path=None, modified=None, opener=urllib.request.urlopen
                 return False
             raise
     items = parse_csv(raw.decode('utf-8-sig'))
-    snapshot = {'source': SOURCE, 'subsetVersion': SUBSET_VERSION,
+    snapshot = {'priceField': PRICE_FIELD, 'source': SOURCE, 'subsetVersion': SUBSET_VERSION,
                 'requestedItemIds': sorted(PUBLISHED_ITEMS), 'sourceLastModified': modified,
                 'fetchedAt': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'), 'items': items}
     encoded = (json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode()

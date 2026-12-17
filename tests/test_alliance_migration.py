@@ -41,14 +41,16 @@ class AllianceMigrationTest(unittest.TestCase):
         # the real migration capture instead of pretending they refresh in HTML.
         prices=json.loads(Path('prices.json').read_text())
         latest=h['observations'][-1]
-        self.assertEqual(latest['values'],{str(i['itemId']):i['marketValue'] for i in prices['items'] if i['itemId'] in ITEMS})
+        known = {str(i['itemId']):i['minBuyout'] for i in prices['items'] if i['itemId'] in ITEMS and i['minBuyout'] is not None}
+        if known:
+            self.assertEqual(latest['values'], known)
     def test_embedded_real_data_and_metadata(self):
-        snap=json.loads(Path('tests/fixtures/alliance-initial-prices.json').read_text());by={i['itemId']:i for i in snap['items']}
+        snap=json.loads(Path('tests/fixtures/alliance-buyout-prices.json').read_text());by={i['itemId']:i for i in snap['items']}
         bank=Path('bank-alt.html').read_text();capture=json.loads(re.search(r'id="captured-prices" type="application/json">(.*?)</script>',bank)[1])
-        for key in ['source','sourceLastModified','fetchedAt']:self.assertEqual(capture[key],snap[key])
+        for key in ['priceField','source','sourceLastModified','fetchedAt']:self.assertEqual(capture[key],snap[key])
         self.assertEqual(len(capture['items']),25)
         for i in capture['items']:self.assertEqual(i,by[i['itemId']])
         bs=Path('blacksmithing.html').read_text();data,_=json.JSONDecoder().raw_decode(bs.split('const DATA=',1)[1])
-        for key,item in data['items'].items():self.assertEqual(item['price'],by[int(key)]['marketValue']/10000 if int(key) in by else None)
+        for key,item in data['items'].items():self.assertEqual(item['price'],by[int(key)]['minBuyout']/10000 if int(key) in by else None)
         self.assertIn(snap['fetchedAt'],bs);self.assertIn(snap['items'][0]['updatedAt'],bs)
         workflow=Path('.github/workflows/pages.yml').read_text();self.assertIn('17 */3 * * *',workflow);self.assertNotIn('cp -R docs',workflow)

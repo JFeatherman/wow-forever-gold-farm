@@ -30,7 +30,7 @@ test('each of 15 material perturbations agrees with extracted cell formula in ev
  near(changed-base,.33*.4*.95);assert.ok(Math.abs(changed-base-(1/3)*.4*.95)>0.0001);
 });
 test('units, fee, buffer, cost allocation, selected bracket and blank purchase',()=>{
- const parsed=B.validateSnapshot(snapshot);for(const item of snapshot.items.filter(i=>i.itemId in B.ITEMS))near(parsed.prices[item.itemId],item.marketValue/10000);
+ const parsed=B.validateSnapshot(snapshot);for(const item of snapshot.items.filter(i=>i.itemId in B.ITEMS))near(parsed.prices[item.itemId],item.minBuyout/10000);
  const p=priceFrom({...fixturePrices,279985:2});const s={...settings,other:3};const ev=B.evaluate(7,p,s);
  near(ev.ceiling,ev.net*.8-2/50-3/50);near(ev.reserve,ev.net*.2);near(ev.gross,ev.net/.95);
  near(B.evaluate(7,p,{...s,fee:100}).net,0);near(B.evaluate(7,p,{...s,fee:0}).net,ev.gross);
@@ -47,7 +47,7 @@ test('missing, zero, invalid prices and timestamps never become fictitious zero'
  assert.equal(B.priceOf(11083,{11083:1},{},new Set(['11083'])),null);
  const p=priceFrom({...fixturePrices,279985:0});near(B.evaluate(0,p,settings).ceiling,B.evaluate(0,p,settings).net*.8);
  const missing=priceFrom({...fixturePrices,11083:null});assert.equal(B.evaluate(0,missing,settings).net,null);
- for(const mutate of [s=>s.items.push(s.items[0]),s=>s.items[0].marketValue=Infinity,s=>s.items[0].marketValue=-1,s=>s.items[0].updatedAt='bad',s=>s.fetchedAt='2026-11-26',s=>s.sourceLastModified='bad']){
+ for(const mutate of [s=>s.items.push(s.items[0]),s=>delete s.priceField,s=>s.priceField='marketValue',s=>s.items[0].updatedAt='bad',s=>s.fetchedAt='2026-11-26',s=>s.sourceLastModified='bad']){
   const s=structuredClone(snapshot);mutate(s);assert.throws(()=>B.validateSnapshot(s));
  }
  const partial=structuredClone(snapshot);partial.items=partial.items.filter(i=>i.itemId!==11083);assert.equal(B.validateSnapshot(partial).prices[11083],undefined);
@@ -82,8 +82,8 @@ test('actual embedded fallback, localStorage zero/blank/invalid/reset and focus 
  const app=dom();assert.match(app.text('price-status'),/OFFLINE FALLBACK/);assert.ok(app.text('price-status').includes(captured.items[0].updatedAt));
  assert.equal(captured.items.length,Object.keys(B.ITEMS).length);assert.ok(captured.items.length<snapshot.items.length);
  // The offline capture intentionally stays fixed when daily prices.json moves on.
- for(const item of captured.items)assert.deepEqual(item,require('./fixtures/alliance-initial-prices.json').items.find(i=>i.itemId===item.itemId));
- assert.equal(B.validateSnapshot(captured).updatedAt,require('./fixtures/alliance-initial-prices.json').items[0].updatedAt);
+ for(const item of captured.items)assert.deepEqual(item,require('./fixtures/alliance-buyout-prices.json').items.find(i=>i.itemId===item.itemId));
+ assert.equal(B.validateSnapshot(captured).updatedAt,require('./fixtures/alliance-buyout-prices.json').items[0].updatedAt);
  const input=app.elements.get('price-11083');input.focus();app.set('price-11083',0);assert.equal(app.focused(),input);assert.equal(app.elements.get('price-11083'),input);
  assert.equal(JSON.parse(app.storage.get(B.STORAGE))[11083],0);assert.equal(dom(app.storage).elements.get('price-11083').value,0);
  app.set('price-11083',-1);assert.equal(input.attributes['aria-invalid'],'true');assert.match(app.elements.get('brackets').children[0].children[2].textContent,/Onbekend/);
@@ -93,7 +93,7 @@ test('actual embedded fallback, localStorage zero/blank/invalid/reset and focus 
  app.set('count',0);assert.equal(app.elements.get('count').attributes['aria-invalid'],'true');app.set('count',50);app.set('bracket',7,'change');assert.ok(app.text('session').includes('Ruwe verwachte materiaalwaarde'));
 });
 test('same-origin online snapshot takes precedence, missing stays unknown and reset uses newest source',async()=>{
- const online=structuredClone(snapshot);online.items=online.items.filter(i=>i.itemId!==11083);online.items.find(i=>i.itemId===279985).marketValue=0;
+ const online=structuredClone(snapshot);online.items=online.items.filter(i=>i.itemId!==11083);online.items.find(i=>i.itemId===279985).minBuyout=0;
  const app=dom(new Map(),online);await new Promise(resolve=>setImmediate(resolve));
  assert.deepEqual(app.requests,['prices.json']);assert.match(app.text('price-status'),/Online prices.json/);assert.match(app.elements.get('brackets').children[0].children[2].textContent,/Onbekend/);
  app.set('price-11083',1);app.elements.get('reset').fire('click');assert.match(app.elements.get('brackets').children[0].children[2].textContent,/Onbekend/);

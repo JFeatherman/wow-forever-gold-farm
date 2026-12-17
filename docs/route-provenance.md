@@ -109,18 +109,13 @@ claim or realized sale revenue is used.
 
 ## Prices and scope
 
-`prices.json` was regenerated from `/reference/region.csv` using actual
-`Last-Modified: Tue, 24 Nov 2026 00:37:26 GMT` in `/reference/feed-headers.json`.
-The source rows are dated `2026-11-23T00:59:07Z`; `fetchedAt` is local processing
-time. The publication contains the seven original mandatory IDs and 38 optional
-preparation material IDs (45 total in this real snapshot). It excludes the rest
-of the bulk CSV. All copper values come from that feed, divided by 10,000 for gold.
-Vendor supplies use the feed estimate when present, not an invented fixed vendor
-price. Users can enter actual shop prices, including legitimate zeroes.
+Current preparation prices use TSM EU Normal – Alliance `minBuyout` in copper
+divided by 10,000 for gold. Vendor supplies use the AH listing as a reference.
+Users can enter actual shop prices, including legitimate zeroes.
 
-Missing or unusable optional market values remain unknown. Missing/invalid original
-seven items reject the update and retain the last good file. Conditional requests
-require a validated previous snapshot with matching `subsetVersion` and complete
+Missing, zero or invalid buyouts remain unknown. Missing required item rows
+reject the update. Conditional requests require a validated previous snapshot
+with matching `priceField`, `subsetVersion` and complete
 `requestedItemIds` metadata. A change of requested IDs forces a 200 refetch; a
 surprising 304 on an unconditional request is rejected. Optional missing items in
 a legitimately attempted current subset do not invalidate a snapshot.
