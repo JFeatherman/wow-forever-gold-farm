@@ -140,824 +140,824 @@
     273103,
     279985
   ],
-  "sourceLastModified": "Fri, 18 Dec 2026 15:36:00 GMT",
-  "fetchedAt": "2026-12-18T17:44:10.878081Z",
+  "sourceLastModified": "Fri, 18 Dec 2026 21:36:06 GMT",
+  "fetchedAt": "2026-12-18T22:03:41.085488Z",
   "items": [
     {
       "itemId": 251291,
       "name": "Heavy Thorium Bar",
-      "minBuyout": 2480.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2750.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 248819,
       "name": "Fel Crystal",
-      "minBuyout": 130000.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 169889.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 251290,
       "name": "Legionite Bar",
-      "minBuyout": 262696.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 263990.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7082,
       "name": "Essence of Air",
-      "minBuyout": 4698.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 3673.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7078,
       "name": "Essence of Fire",
-      "minBuyout": 3200.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 3088.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7076,
       "name": "Essence of Earth",
-      "minBuyout": 15587.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 13383.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7080,
       "name": "Essence of Water",
-      "minBuyout": 35150.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 37556.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12808,
       "name": "Essence of Undeath",
-      "minBuyout": 2789.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2577.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12803,
       "name": "Living Essence",
-      "minBuyout": 58500.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 52389.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3577,
       "name": "Gold Bar",
-      "minBuyout": 1460.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1190.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 6037,
       "name": "Truesilver Bar",
-      "minBuyout": 2300.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1998.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12360,
       "name": "Arcanite Bar",
-      "minBuyout": 232998.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 228500.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 15409,
       "name": "Refined Deeprock Salt",
-      "minBuyout": 219897.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 130068.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12359,
       "name": "Thorium Bar",
-      "minBuyout": 2250.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2129.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12363,
       "name": "Arcane Crystal",
-      "minBuyout": 106873.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 113898.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8150,
       "name": "Deeprock Salt",
-      "minBuyout": 422.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 299.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14342,
       "name": "Mooncloth",
-      "minBuyout": 384799.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 384590.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14256,
       "name": "Felcloth",
-      "minBuyout": 6179.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 6000.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2934,
       "name": "Ruined Leather Scraps",
-      "minBuyout": 38.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 10.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2318,
       "name": "Light Leather",
-      "minBuyout": 39.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 20.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 783,
       "name": "Light Hide",
-      "minBuyout": 92.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 66.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2319,
       "name": "Medium Leather",
-      "minBuyout": 94.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 85.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4232,
       "name": "Medium Hide",
-      "minBuyout": 467.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 430.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4235,
       "name": "Heavy Hide",
-      "minBuyout": 990.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 866.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4289,
       "name": "Salt",
-      "minBuyout": 60.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 68.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2320,
       "name": "Coarse Thread",
-      "minBuyout": 15.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 14.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2321,
       "name": "Fine Thread",
-      "minBuyout": 278.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 94.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4340,
       "name": "Gray Dye",
-      "minBuyout": 402.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 395.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4234,
       "name": "Heavy Leather",
-      "minBuyout": 279.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 200.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7071,
       "name": "Iron Buckle",
-      "minBuyout": 176.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 167.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4304,
       "name": "Thick Leather",
-      "minBuyout": 510.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 429.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4291,
       "name": "Silken Thread",
-      "minBuyout": 458.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 448.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8170,
       "name": "Rugged Leather",
-      "minBuyout": 1132.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 983.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2325,
       "name": "Black Dye",
-      "minBuyout": 950.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 940.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14341,
       "name": "Rune Thread",
-      "minBuyout": 4385.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 4329.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14047,
       "name": "Runecloth",
-      "minBuyout": 533.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 459.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 765,
       "name": "Silverleaf",
-      "minBuyout": 10.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 11.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2447,
       "name": "Peacebloom",
-      "minBuyout": 25.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 16.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3371,
       "name": "Empty Vial",
       "minBuyout": 5.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 785,
       "name": "Mageroyal",
-      "minBuyout": 22.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 25.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2449,
       "name": "Earthroot",
-      "minBuyout": 27.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 24.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2450,
       "name": "Briarthorn",
-      "minBuyout": 88.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 60.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3820,
       "name": "Stranglekelp",
-      "minBuyout": 117.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 178.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 6359,
       "name": "Firefin Snapper",
-      "minBuyout": 17.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 15.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3356,
       "name": "Kingsblood",
-      "minBuyout": 187.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 190.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3372,
       "name": "Leaded Vial",
-      "minBuyout": 44.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 43.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3357,
       "name": "Liferoot",
-      "minBuyout": 134.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 129.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8839,
       "name": "Blindweed",
-      "minBuyout": 2697.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2615.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3358,
       "name": "Khadgar's Whisker",
-      "minBuyout": 210.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 180.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8925,
       "name": "Crystal Vial",
-      "minBuyout": 469.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 455.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 13422,
       "name": "Stonescale Eel",
-      "minBuyout": 172.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 149.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8838,
       "name": "Sungrass",
-      "minBuyout": 788.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 831.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3575,
       "name": "Iron Bar",
-      "minBuyout": 389.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 366.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 9262,
       "name": "Black Vitriol",
-      "minBuyout": 999.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1000.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8831,
       "name": "Purple Lotus",
-      "minBuyout": 313.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 350.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4625,
       "name": "Firebloom",
-      "minBuyout": 1085.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 883.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11083,
       "name": "Soul Dust",
-      "minBuyout": 479.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 509.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11137,
       "name": "Vision Dust",
-      "minBuyout": 769.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 775.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11176,
       "name": "Dream Dust",
-      "minBuyout": 2097.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2269.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 16204,
       "name": "Illusion Dust",
-      "minBuyout": 1500.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1570.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11082,
       "name": "Greater Astral Essence",
-      "minBuyout": 2490.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2069.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11135,
       "name": "Greater Mystic Essence",
-      "minBuyout": 2362.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2350.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11175,
       "name": "Greater Nether Essence",
-      "minBuyout": 15795.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 16330.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 16203,
       "name": "Greater Eternal Essence",
-      "minBuyout": 31201.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 34998.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11084,
       "name": "Large Glimmering Shard",
-      "minBuyout": 4078.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 3898.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11138,
       "name": "Small Glowing Shard",
-      "minBuyout": 875.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 842.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11139,
       "name": "Large Glowing Shard",
-      "minBuyout": 2689.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2555.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11177,
       "name": "Small Radiant Shard",
-      "minBuyout": 6900.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 6896.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11178,
       "name": "Large Radiant Shard",
-      "minBuyout": 10489.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 10348.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14343,
       "name": "Small Brilliant Shard",
-      "minBuyout": 12214.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 10882.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14344,
       "name": "Large Brilliant Shard",
-      "minBuyout": 18859.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 20000.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 10940,
       "name": "Strange Dust",
-      "minBuyout": 109.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 130.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 10938,
       "name": "Lesser Magic Essence",
-      "minBuyout": 174.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 168.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 10939,
       "name": "Greater Magic Essence",
-      "minBuyout": 481.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 438.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 247786,
       "name": "Mote of Magic",
-      "minBuyout": 10.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 5.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 6217,
       "name": "Copper Rod",
-      "minBuyout": 80.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 65.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 6338,
       "name": "Silver Rod",
-      "minBuyout": 992.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 990.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 1210,
       "name": "Shadowgem",
-      "minBuyout": 250.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 279.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 279985,
       "name": "Salvager",
-      "minBuyout": 7970.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 7938.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11174,
       "name": "Lesser Nether Essence",
-      "minBuyout": 5321.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 5900.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 273103,
       "name": "Salvager blueprint",
-      "minBuyout": 129000.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 99999.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3466,
       "name": "Strong Flux",
-      "minBuyout": 1799.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1997.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12683,
       "name": "Plans: Thorium Belt",
-      "minBuyout": 7500.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 6400.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12684,
       "name": "Plans: Thorium Bracers",
-      "minBuyout": 18559.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 14900.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2835,
       "name": "Rough Stone",
-      "minBuyout": 6.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 4.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2836,
       "name": "Coarse Stone",
-      "minBuyout": 72.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 88.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12693,
       "name": "Plans: Thorium Boots",
-      "minBuyout": 7789.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 7295.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12694,
       "name": "Plans: Thorium Helm",
-      "minBuyout": 5300.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 5400.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3478,
       "name": "Coarse Grinding Stone",
-      "minBuyout": 223.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 268.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2838,
       "name": "Heavy Stone",
-      "minBuyout": 359.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 396.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12697,
       "name": "Plans: Radiant Boots",
-      "minBuyout": 9900.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 9067.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2842,
       "name": "Silver Bar",
-      "minBuyout": 638.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 664.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2841,
       "name": "Bronze Bar",
-      "minBuyout": 198.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 192.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3486,
       "name": "Heavy Grinding Stone",
-      "minBuyout": 999.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 950.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12704,
       "name": "Plans: Thorium Leggings",
-      "minBuyout": 11000.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 9800.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7966,
       "name": "Solid Grinding Stone",
-      "minBuyout": 738.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 699.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7971,
       "name": "Black Pearl",
-      "minBuyout": 1050.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1080.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7075,
       "name": "Core of Earth",
-      "minBuyout": 567.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 448.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7077,
       "name": "Heart of Fire",
-      "minBuyout": 8589.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 8095.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12713,
       "name": "Plans: Radiant Leggings",
-      "minBuyout": 10070.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 9994.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 1705,
       "name": "Lesser Moonstone",
-      "minBuyout": 700.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 633.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2605,
       "name": "Green Dye",
-      "minBuyout": 97.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 94.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11184,
       "name": "Blue Power Crystal",
-      "minBuyout": 588.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 777.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11186,
       "name": "Red Power Crystal",
-      "minBuyout": 910.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 990.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11185,
       "name": "Green Power Crystal",
-      "minBuyout": 948.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 970.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7989,
       "name": "Plans: Mithril Spurs",
-      "minBuyout": 66570.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 40000.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 1206,
       "name": "Moss Agate",
-      "minBuyout": 700.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 550.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 11188,
       "name": "Yellow Power Crystal",
-      "minBuyout": 1023.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 990.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7993,
       "name": "Plans: Dazzling Mithril Rapier",
-      "minBuyout": 2900.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2800.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 1529,
       "name": "Jade",
-      "minBuyout": 823.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 730.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 12365,
       "name": "Dense Stone",
-      "minBuyout": 400.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 365.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3859,
       "name": "Steel Bar",
-      "minBuyout": 965.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 883.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8028,
       "name": "Plans: Runed Mithril Hammer",
-      "minBuyout": 50000.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 40000.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3860,
       "name": "Mithril Bar",
-      "minBuyout": 1242.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1155.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7909,
       "name": "Aquamarine",
-      "minBuyout": 1200.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1297.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7910,
       "name": "Star Ruby",
-      "minBuyout": 5416.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 5040.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 7912,
       "name": "Solid Stone",
-      "minBuyout": 140.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 129.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3864,
       "name": "Citrine",
-      "minBuyout": 850.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 900.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4338,
       "name": "Mageweave Cloth",
-      "minBuyout": 476.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 449.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2589,
       "name": "Linen Cloth",
-      "minBuyout": 22.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 15.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2592,
       "name": "Wool Cloth",
-      "minBuyout": 118.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 114.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4306,
       "name": "Silk Cloth",
-      "minBuyout": 193.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 180.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2996,
       "name": "Bolt of Linen Cloth",
-      "minBuyout": 49.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 46.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2997,
       "name": "Bolt of Woolen Cloth",
-      "minBuyout": 400.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 403.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4305,
       "name": "Bolt of Silk Cloth",
-      "minBuyout": 865.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 859.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 4339,
       "name": "Bolt of Mageweave",
-      "minBuyout": 2440.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2419.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14048,
       "name": "Bolt of Runecloth",
-      "minBuyout": 2716.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 2747.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 6260,
       "name": "Blue Dye",
-      "minBuyout": 64.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 61.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 2604,
       "name": "Red Dye",
-      "minBuyout": 52.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 53.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 8343,
       "name": "Heavy Silken Thread",
-      "minBuyout": 1799.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 1757.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14227,
       "name": "Ironweb Spider Silk",
-      "minBuyout": 8299.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 7999.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 14504,
       "name": "Pattern: Runecloth Shoulders",
-      "minBuyout": 11100.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 10905.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 13754,
       "name": "Raw Glossy Mightfish",
-      "minBuyout": 40.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 28.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 13927,
       "name": "Cooked Glossy Mightfish",
-      "minBuyout": 191.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 150.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3685,
       "name": "Raptor Egg",
-      "minBuyout": 111.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "minBuyout": 160.0,
+      "updatedAt": "2026-12-18T21:03:10Z"
     },
     {
       "itemId": 3665,
       "name": "Curiously Tasty Omelet",
       "minBuyout": 150.0,
-      "updatedAt": "2026-12-18T15:02:46Z"
+      "updatedAt": "2026-12-18T21:03:10Z"
     }
   ]
 }
