@@ -70,11 +70,12 @@ TAILORING_ITEMS = {
     8343: 'Heavy Silken Thread', 14341: 'Rune Thread', 4234: 'Heavy Leather',
     8170: 'Rugged Leather', 14227: 'Ironweb Spider Silk', 11176: 'Dream Dust',
     7910: 'Star Ruby', 14504: 'Pattern: Runecloth Shoulders',
+    14505: 'Pattern: Wizardweave Turban',
 }
 MARKET_ITEMS = {251291: "Heavy Thorium Bar", 248819: "Fel Crystal", 251290: "Legionite Bar", 7082: "Essence of Air", 7078: "Essence of Fire", 7076: "Essence of Earth", 7080: "Essence of Water", 12808: "Essence of Undeath", 12803: "Living Essence", 3577: "Gold Bar", 6037: "Truesilver Bar"}
 COOKING_ITEMS = {13754: "Raw Glossy Mightfish", 13927: "Cooked Glossy Mightfish", 3685: "Raptor Egg", 3665: "Curiously Tasty Omelet"}
 PUBLISHED_ITEMS = {**MARKET_ITEMS, **ITEMS, **PREPARATION_ITEMS, **BANK_ITEMS, **BLACKSMITHING_ITEMS, **TAILORING_ITEMS, **COOKING_ITEMS}
-SUBSET_VERSION = 9
+SUBSET_VERSION = 10
 PRICE_FIELD = 'minBuyout'
 
 HEADERS = ['itemId', 'name', 'marketValue', 'minBuyout', 'recent', 'historical', 'updatedAt']

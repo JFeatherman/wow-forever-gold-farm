@@ -1,7 +1,7 @@
 {
   "priceField": "minBuyout",
   "source": "https://public-data.tradeskillmaster.com/forever/eu/realm/normal-alliance/items.csv",
-  "subsetVersion": 9,
+  "subsetVersion": 10,
   "requestedItemIds": [
     765,
     783,
@@ -130,6 +130,7 @@
     14343,
     14344,
     14504,
+    14505,
     15409,
     16203,
     16204,
@@ -141,7 +142,7 @@
     279985
   ],
   "sourceLastModified": "Sat, 26 Dec 2026 15:38:22 GMT",
-  "fetchedAt": "2026-12-26T17:42:40.491318Z",
+  "fetchedAt": "2026-12-26T19:48:27.220221Z",
   "items": [
     {
       "itemId": 251291,
@@ -933,6 +934,12 @@
       "itemId": 14504,
       "name": "Pattern: Runecloth Shoulders",
       "minBuyout": 11300.0,
+      "updatedAt": "2026-12-26T15:14:48Z"
+    },
+    {
+      "itemId": 14505,
+      "name": "Pattern: Wizardweave Turban",
+      "minBuyout": 945100.0,
       "updatedAt": "2026-12-26T15:14:48Z"
     },
     {

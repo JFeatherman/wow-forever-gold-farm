@@ -5,9 +5,10 @@ from scripts.update_prices import TAILORING_ITEMS,PUBLISHED_ITEMS,SUBSET_VERSION
 from test_preparation_prices import fixture,row
 class TailoringPrices(unittest.TestCase):
     def test_bounded_subset(self):
-        self.assertGreaterEqual(SUBSET_VERSION,5)
+        self.assertGreaterEqual(SUBSET_VERSION,10)
         self.assertLess(len(TAILORING_ITEMS),40)
         self.assertTrue(set(TAILORING_ITEMS)<=set(PUBLISHED_ITEMS))
+        self.assertIn(14505,TAILORING_ITEMS)
         self.assertNotIn(254124,TAILORING_ITEMS)
         for item in TAILORING_ITEMS:
             self.assertNotIn(item,{i['itemId'] for i in parse_csv(fixture()+row(item,'0'))})
